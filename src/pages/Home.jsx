@@ -44,33 +44,35 @@ function Home({ theme, setTheme }) {
       <Navbar theme={theme} setTheme={setTheme} />
       <h1 className="text-3xl font-bold mb-6">Products</h1>
 
-      <input
-        type="text"
-        placeholder="Search products..."
-        className="border p-2 mb-6 w-full bg-white text-black"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+      <div className="flex flex-col sm:flex-row gap-4 mb-6">
+        <input
+          type="text"
+          placeholder="Search products..."
+          className="border p-2 w-full sm:w-80 bg-white text-black rounded-md"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
-      <select
-        className="border p-2 mb-6 w-full bg-white text-black "
-        onChange={(e) => setCategory(e.target.value)}
-      >
-        <option value="all">All</option>
-        <option value="electronics">Electronics</option>
-        <option value="jewelery">Jewelry</option>
-        <option value="men's clothing">Men</option>
-        <option value="women's clothing">Women</option>
-      </select>
+        <select
+          className="border p-2 w-full sm:w-52 bg-white text-black rounded-md"
+          onChange={(e) => setCategory(e.target.value)}
+        >
+          <option value="all">All</option>
+          <option value="electronics">Electronics</option>
+          <option value="jewelery">Jewelry</option>
+          <option value="men's clothing">Men</option>
+          <option value="women's clothing">Women</option>
+        </select>
 
-      <select
-        className="border p-2 mb-6 w-full bg-white text-black"
-        onChange={(e) => setSort(e.target.value)}
-      >
-        <option value="">Sort</option>
-        <option value="low-high">Low to High</option>
-        <option value="high-low">High to Low</option>
-      </select>
+        <select
+          className="border p-2 w-full sm:w-52 bg-white text-black rounded-md"
+          onChange={(e) => setSort(e.target.value)}
+        >
+          <option value="">Sort</option>
+          <option value="low-high">Low to High</option>
+          <option value="high-low">High to Low</option>
+        </select>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {sortedProducts.map((product) => (
